@@ -1,0 +1,78 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-sans: "DM Sans", "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+
+  --color-ink: #161529;
+  --color-ink-soft: #59586B;
+  --color-ink-muted: #8C8B9B;
+  --color-border-hairline: #EFEFF5;
+  --color-surface-soft: #F7F8FA;
+  --color-surface-canvas: #E7E4FA;
+
+  --color-brand-lavender: #F0EEFF;
+  --color-brand-violet: #6D58F2;
+  --color-brand-bar-strong: #B6AAFA;
+  --color-brand-bar-soft: #E5E1FB;
+  --color-brand-emerald: #34B36A;
+  --color-brand-coral: #E06B47;
+}
+
+@layer base {
+  html,
+  body {
+    font-family: var(--font-sans);
+    color: var(--color-ink);
+    background-color: #ffffff;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+/* Signature subtle diagonal hatching behind appointment capsule bars */
+.hatch-track {
+  background-color: #f4f5f9;
+  background-image: repeating-linear-gradient(
+    45deg,
+    #e5e7ef 0px,
+    #e5e7ef 1.5px,
+    transparent 1.5px,
+    transparent 7px
+  );
+}
+
+/* Tabular numeral helper */
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle custom scrollbars */
+.soft-scroll::-webkit-scrollbar {
+  height: 6px;
+  width: 6px;
+}
+
+.soft-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.soft-scroll::-webkit-scrollbar-thumb {
+  background: #dcdbe7;
+  border-radius: 9999px;
+}
+
+.soft-scroll::-webkit-scrollbar-thumb:hover {
+  background: #c4c2d6;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
